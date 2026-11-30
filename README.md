@@ -49,3 +49,5 @@ CI also runs `tests/browser_smoke.py` in Chromium at a project subpath, checking
 Look up a riding’s 2021 population, median age and median household income using the 2023 federal electoral boundaries. [Open the collection](https://coolcode.ca/civiclookup/federal-riding-profiles/).
 
 Edit the source URLs and example in `feature.json`. Run `python3 scripts/refresh_feature.py` to rebuild the saved collection, then run the normal project tests and build. Source dates and field definitions appear beside the results.
+
+The checked-in file contains all 343 federal districts for this fixed census edition. Rebuild it when Statistics Canada releases a corrected archive or a new edition. For an offline rebuild, place the official English CSV archive in a directory as `fedcensus.zip` and run `COOLCODE_SOURCE_CACHE=/path/to/directory python3 scripts/refresh_feature.py`. The published archive has SHA-256 `5aaffef13a1edee5a5f4e831b6aba1eaf2f40910cf2901ae4b649b9535c87f70`. The interactive representative lookup continues to query Open North on demand.
