@@ -10,6 +10,7 @@ The opening Ottawa city-centre result is a dated, real saved example, not a live
 Postal codes can overlap districts. Available **centroid** and **concordance** matches are combined, deduplicated and labelled. Open North omits representative groups with no matches; these are accepted as empty groups while the original response is preserved in exported receipts. Coordinates narrow the geographic match, but neither method guarantees current officeholders or complete municipal coverage. A retrieval date is not an election date or source-update date. Other boundary records may include historical district versions, school boards and statistical areas; records linked to a returned representative are labelled separately. Confirm contacts and electoral eligibility through the official institution or election authority.
 
 **Expand or customize:** edit `web/config.json`. Change `defaultQuery`, add/remove `presets` (any postal code or coordinates), or tune `pageSize`, `maxPages`, `timeoutMs`, `requestGapMs` and `importMaxBytes`. Presets only fill the form; pressing **Find representatives** submits it. No allowlist of places exists. To replace the saved public example, set `defaultQuery` to a public location and run `python3 scripts/refresh_example.py`, then commit `web/config.json` and `web/data/example.json`. The collector preserves the last-good file on an error and rejects truncated examples. Run the repository's **Browser tool · Check and publish** workflow after committing; main-branch changes build and publish automatically. There is no scheduled collector and no need to rerun it to search a new location.
+ These are riding-level figures. The household income reference year is 2020. A postal code can intersect multiple ridings. The profile uses the district’s 2023 code and name, and always links to the Statistics Canada record.
 <!-- /coolcode:guide -->
 
 ## Sources, access and limits
@@ -42,3 +43,9 @@ The build copies only `web/` into `dist/`; no package install or live API access
 CI also runs `tests/browser_smoke.py` in Chromium at a project subpath, checking saved data, custom coordinate and postal lookups, optional representative groups, filtering, exports, import, error preservation and the 390px layout. The postal regression fixture is the actual documentation example at `/postcodes/L5G4L3/`, captured on 2026-11-23, with `representatives_concordance` absent. Browser network tests use deterministic API fixtures; the source checks above are separate real requests. The deployment workflow publishes on successful main-branch builds. GitHub Actions artifacts retain browser screenshots and reviewable site output for seven days; they are not an archive of user searches.
 
 `tool.json` supplies the CoolCode catalogue metadata. `README.md`'s marked guide supplies the longer usage note. `dist/` is generated and must not be committed. This is a static GitHub Pages tool; there is no backend, user account, mail sending, or search-history service.
+
+## Census profiles of federal electoral districts
+
+Look up a riding’s 2021 population, median age and median household income using the 2023 federal electoral boundaries. [Open the collection](https://coolcode.ca/civiclookup/federal-riding-profiles/).
+
+Edit the source URLs and example in `feature.json`. Run `python3 scripts/refresh_feature.py` to rebuild the saved collection, then run the normal project tests and build. Source dates and field definitions appear beside the results.

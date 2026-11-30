@@ -1,0 +1,33 @@
+{
+  "repo": "civiclookup",
+  "parent": "Civic Lookup",
+  "route": "federal-riding-profiles",
+  "title": "Census profiles of federal electoral districts",
+  "description": "Look up a riding’s 2021 population, median age and median household income using the 2023 federal electoral boundaries.",
+  "note": "These are riding-level figures. The household income reference year is 2020. A postal code can intersect multiple ridings. The profile uses the district’s 2023 code and name, and always links to the Statistics Canada record. The 2021 total comes from the all-ages population table and is rounded by Statistics Canada.",
+  "columns": [
+    "Riding",
+    "Province code",
+    "2023 district code",
+    "2021 population in age table (rounded)",
+    "Median age (years)",
+    "Median household income in 2020 (CAD)",
+    "Official profile"
+  ],
+  "facet": 1,
+  "example": "Ottawa",
+  "sources": [
+    [
+      "Statistics Canada Census Profile",
+      "https://www150.statcan.gc.ca/n1/en/catalogue/98-401-X"
+    ],
+    [
+      "Ballot History",
+      "https://coolcode.ca/ballothistory/"
+    ]
+  ],
+  "inputs": [
+    "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/download-telecharger/comp/GetFile.cfm?Lang=E&FILETYPE=CSV&GEONO=029"
+  ],
+  "link": 6
+}
