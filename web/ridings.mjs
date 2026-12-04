@@ -13,6 +13,21 @@ function el(tag,text,cls) {
 function link(text,url) {
   const a=el('a',text);a.href=url;a.referrerPolicy='no-referrer';return a;
 }
+export function houseVotes(url,person) {
+  const block=el('div',null,'house-votes');
+  const main=link(person?'How this MP voted':'House votes for this riding',url);
+  main.className='house-main';
+  block.append(main);
+  for(const topic of ['Housing','Budget','C-5']) {
+    const a=link(topic==='C-5'?'Bill C-5':topic,url+'&q='+encodeURIComponent(topic));
+    a.setAttribute('aria-label',a.textContent+' votes in Vote Record');
+    block.append(a);
+  }
+  block.append(el('small',person
+    ? 'Read each motion and see how the MP voted on it. Topic links search the words in the recorded questions.'
+    : 'Follow MPs who appear for this riding in recorded House decisions. The seat may have changed hands. Some MPs have no recorded votes.'));
+  return block;
+}
 const localURL=id=>'#riding='+id;
 const load=async path=>{
   const response=await fetch(path);
@@ -70,7 +85,8 @@ function card(id,context,open) {
     catch {const input=el('input');input.value=url;input.readOnly=true;input.setAttribute('aria-label','Copy this riding link');copy.replaceWith(input);input.select();}
   };
   links.append(' ',copy);
-  box.append(headline,details,profile(id),links);
+  const votes='https://coolcode.ca/voterecord/#'+new URLSearchParams({riding:d.name,province:d.province});
+  box.append(headline,houseVotes(votes,false),details,profile(id),links);
   return box;
 }
 function renderMatches() {

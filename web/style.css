@@ -26,3 +26,8 @@
 .vote-track div{height:.55rem;background:var(--teal)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.vote-track{print-color-adjust:exact}}
+.house-votes{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .55rem;background:#edf5ef;padding:.75rem;margin:.8rem 0;border-radius:var(--radius)}
+.house-votes a{display:inline-flex;align-items:center;min-height:42px;padding:.3rem .4rem;font-weight:650}
+.house-votes a.house-main{color:#fff;background:var(--teal);padding:.5rem .75rem;border-radius:.3rem;text-decoration:none}
+.house-votes a.house-main:hover{text-decoration:underline}
+.house-votes small{flex-basis:100%;color:var(--blue);line-height:1.45}

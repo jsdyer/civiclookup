@@ -1,7 +1,7 @@
 {
   "id": "civiclookup",
   "title": "Civic Lookup",
-  "description": "Find Canadian elected representatives and office contacts by postal code. See how your riding voted in 2025, or look up any riding by name.",
+  "description": "Find Canadian elected representatives and contacts by postal code or look up a riding by name. See 2025 election results and follow your MP’s House votes.",
   "category": "explorers",
   "tags": [
     "Canada",
@@ -14,6 +14,8 @@
     "ridings",
     "candidates",
     "Parliament",
+    "how my MP voted",
+    "House of Commons",
     "census"
   ],
   "icon": "landmark",

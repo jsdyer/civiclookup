@@ -3,10 +3,12 @@
 Find Canadian elected representatives and boundary records using [Represent by Open North](https://represent.opennorth.ca/). Public browser application at **https://coolcode.ca/civiclookup/**. No API account or secret is required.
 
 <!-- coolcode:guide -->
-Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. A postal code can cross districts, so check the matches. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Follow an MP into Vote Record where available, or copy a riding link. The opening Ottawa example is a saved lookup.
+Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. A postal code can cross districts, so check the matches. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup.
 <!-- /coolcode:guide -->
 
 ## How to use Civic Lookup
+
+Vote Record links carry a public House member ID or an election district name and province, plus an optional motion search. They exclude the submitted location. Riding results follow the members in the saved House rolls, which can span several officeholders. No election winner is assumed to be the current MP. Federal cards without a verified House profile format offer manual search. Provincial and municipal votes are outside this collection.
 
 Civic Lookup accepts **any syntactically valid Canadian postal code**, or latitude/longitude entered explicitly. Search is not restricted to the city presets. It shows source-reported representative names, offices, districts, assemblies, parties and public office contacts, with official profile/source links. Filter by government level or text, inspect boundary records, and save CSV or a complete JSON lookup receipt. JSON receipts can be reopened locally without sending them to a provider.
 

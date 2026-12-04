@@ -58,11 +58,14 @@ def main():
                 assert page.locator('#matched-ridings .riding-card').count()==1
                 assert '35,091 votes' in page.inner_text('#matched-ridings')
                 assert page.locator('a[href$="/voterecord/#mp=110572"]').count()==1
+                assert page.locator('.rep-card a[href$="#mp=110572&q=Housing"]').count()==1
                 page.click('a[href="#browse-ridings"]')
                 page.fill('#riding-query','Halifax')
                 page.click('#riding-list a[href="#riding=12006"]')
                 page.wait_for_selector('#chosen-riding .vote-list')
                 assert 'District 12006' in page.inner_text('#chosen-riding')
+                assert page.locator('#chosen-riding .house-main').get_attribute('href')=='https://coolcode.ca/voterecord/#riding=Halifax&province=Nova+Scotia'
+                assert page.locator('#chosen-riding .house-votes a').last.get_attribute('href').endswith('&q=C-5')
                 page.fill('#riding-query','Terrebonne')
                 page.click('#riding-list a[href="#riding=24073"]')
                 page.wait_for_selector('#chosen-riding a:has-text("Elections Canada notice")')
