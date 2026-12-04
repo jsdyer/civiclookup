@@ -54,6 +54,22 @@ def main():
                 page.goto(f'http://127.0.0.1:{server.server_port}/civiclookup/')
                 page.wait_for_function("document.querySelectorAll('.rep-card').length > 0")
                 assert page.locator('.rep-card').count() == expected
+                page.wait_for_selector('#matched-ridings .riding-card')
+                assert page.locator('#matched-ridings .riding-card').count()==1
+                assert '35,091 votes' in page.inner_text('#matched-ridings')
+                assert page.locator('a[href$="/voterecord/#mp=110572"]').count()==1
+                page.click('a[href="#browse-ridings"]')
+                page.fill('#riding-query','Halifax')
+                page.click('#riding-list a[href="#riding=12006"]')
+                page.wait_for_selector('#chosen-riding .vote-list')
+                assert 'District 12006' in page.inner_text('#chosen-riding')
+                page.fill('#riding-query','Terrebonne')
+                page.click('#riding-list a[href="#riding=24073"]')
+                page.wait_for_selector('#chosen-riding a:has-text("Elections Canada notice")')
+                page.set_viewport_size({'width':320,'height':780})
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.evaluate("location.hash=''")
+                page.locator('#browse-ridings > summary').click()
                 assert not requests, 'Opening saved example must not send location to provider'
                 assert 'SAVED PUBLIC EXAMPLE' in page.locator('#receipt-kind').inner_text()
                 assert page.locator('#postal-code').is_visible() and page.locator('#postal-code').input_value() == ''
@@ -101,6 +117,8 @@ def main():
                 page.wait_for_function("document.querySelector('#status').textContent.startsWith('Lookup complete.') && document.querySelector('#results-heading').textContent === 'L5G 4L3'")
                 assert page.locator('.rep-card').count() > 0
                 assert postal['representatives_centroid'][0]['name'] in page.locator('#representatives').inner_text()
+                assert 'District 35064' in page.inner_text('#matched-ridings')
+                assert 'District 35061' not in page.inner_text('#matched-ridings')
                 assert 'MISSISSAUGA, ON' in page.locator('#capture-summary').inner_text()
                 assert requests[-1].endswith('/postcodes/L5G4L3/')
                 with page.expect_download() as download_info:

@@ -1,13 +1,20 @@
 {
   "id": "civiclookup",
   "title": "Civic Lookup",
-  "description": "Find Canadian representatives and electoral districts by postal code or coordinates, with source links and downloadable lookup receipts.",
+  "description": "Find Canadian elected representatives and office contacts by postal code. See how your riding voted in 2025, or look up any riding by name.",
   "category": "explorers",
   "tags": [
     "Canada",
     "representatives",
     "postal codes",
-    "districts"
+    "districts",
+    "MP",
+    "elections",
+    "turnout",
+    "ridings",
+    "candidates",
+    "Parliament",
+    "census"
   ],
   "icon": "landmark",
   "url": "/civiclookup/",
@@ -16,6 +23,6 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Search Represent by Open North by postal code or coordinates, with a dated public-place example and downloadable lookup receipts."
+    "detail": "Open North supplies representatives on demand. All 343 federal ridings include April 2025 Elections Canada results and 2021 Census figures on the 2023 boundaries."
   }
 }

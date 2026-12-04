@@ -3,6 +3,11 @@
 Find Canadian elected representatives and boundary records using [Represent by Open North](https://represent.opennorth.ca/). Public browser application at **https://coolcode.ca/civiclookup/**. No API account or secret is required.
 
 <!-- coolcode:guide -->
+Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. A postal code can cross districts, so check the matches. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Follow an MP into Vote Record where available, or copy a riding link. The opening Ottawa example is a saved lookup.
+<!-- /coolcode:guide -->
+
+## How to use Civic Lookup
+
 Civic Lookup accepts **any syntactically valid Canadian postal code**, or latitude/longitude entered explicitly. Search is not restricted to the city presets. It shows source-reported representative names, offices, districts, assemblies, parties and public office contacts, with official profile/source links. Filter by government level or text, inspect boundary records, and save CSV or a complete JSON lookup receipt. JSON receipts can be reopened locally without sending them to a provider.
 
 The opening Ottawa city-centre result is a dated, real saved example, not a live lookup. A submitted lookup sends only the chosen coordinates or postal code (plus normal connection information) to Open North. There is no automatic geolocation or local search history. Receipts include the location query: review them before sharing.
@@ -10,8 +15,8 @@ The opening Ottawa city-centre result is a dated, real saved example, not a live
 Postal codes can overlap districts. Available **centroid** and **concordance** matches are combined, deduplicated and labelled. Open North omits representative groups with no matches; these are accepted as empty groups while the original response is preserved in exported receipts. Coordinates narrow the geographic match, but neither method guarantees current officeholders or complete municipal coverage. A retrieval date is not an election date or source-update date. Other boundary records may include historical district versions, school boards and statistical areas; records linked to a returned representative are labelled separately. Confirm contacts and electoral eligibility through the official institution or election authority.
 
 **Expand or customize:** edit `web/config.json`. Change `defaultQuery`, add/remove `presets` (any postal code or coordinates), or tune `pageSize`, `maxPages`, `timeoutMs`, `requestGapMs` and `importMaxBytes`. Presets only fill the form; pressing **Find representatives** submits it. No allowlist of places exists. To replace the saved public example, set `defaultQuery` to a public location and run `python3 scripts/refresh_example.py`, then commit `web/config.json` and `web/data/example.json`. The collector preserves the last-good file on an error and rejects truncated examples. Run the repository's **Browser tool · Check and publish** workflow after committing; main-branch changes build and publish automatically. There is no scheduled collector and no need to rerun it to search a new location.
- These are riding-level figures. The household income reference year is 2020. A postal code can intersect multiple ridings. The profile uses the district’s 2023 code and name, and always links to the Statistics Canada record.
-<!-- /coolcode:guide -->
+
+**How close was the vote?** Search any of 343 federal ridings by name, number, province or candidate without sending a location. Try [Halifax](https://coolcode.ca/civiclookup/#riding=12006) or [Langley Township—Fraser Heights](https://coolcode.ca/civiclookup/#riding=59017). See April 2025 turnout, the margin, all candidates and their shares of valid votes alongside 2021 Census figures. The household income reference year is 2020. Copy a riding link without including your postal code. Location searches show every exact 2023 federal boundary match. Follow an MP’s House profile identifier into Vote Record where available. Earlier Ballot History results use a name search and can cover different boundaries.
 
 ## Sources, access and limits
 
@@ -51,3 +56,9 @@ Look up a riding’s 2021 population, median age and median household income usi
 Edit the source URLs and example in `feature.json`. Run `python3 scripts/refresh_feature.py` to rebuild the saved collection, then run the normal project tests and build. Source dates and field definitions appear beside the results.
 
 The checked-in file contains all 343 federal districts for this fixed census edition. Rebuild it when Statistics Canada releases a corrected archive or a new edition. For an offline rebuild, place the official English CSV archive in a directory as `fedcensus.zip` and run `COOLCODE_SOURCE_CACHE=/path/to/directory python3 scripts/refresh_feature.py`. The published archive has SHA-256 `5aaffef13a1edee5a5f4e831b6aba1eaf2f40910cf2901ae4b649b9535c87f70`. The interactive representative lookup continues to query Open North on demand.
+
+## Federal election results
+
+[Elections Canada’s 45th general election tables 11 and 12](https://www.elections.ca/content.aspx?dir=rep%2Foff%2F45gedata&document=summary&lang=e&section=res) supply the April 28, 2025 vote. Candidate names and affiliations appear in English without incumbency markers. Turnout includes rejected ballots. Candidate shares and percentage-point margins use valid votes. The original Terrebonne tally carries an [annulment notice](https://www.elections.ca/content.aspx?dir=pre&document=feb1326&lang=e&section=med). Later by-elections and party changes do not rewrite these results. Election and census files are separate from exported Open North receipts.
+
+Run `python3 scripts/refresh_election.py` to rebuild this fixed edition after corrections. Optionally pass `--cache DIRECTORY` with the two original CSVs. The collector checks all 343 district codes against the census file, reconciles turnout, ballots, candidates and margins, and stores source URLs and SHA-256 hashes. No scheduled refresh is required. For a future election review the boundary order, exceptional results, source format and expected counts before changing editions.
