@@ -131,10 +131,51 @@ def main():
                 postal_path = Path(temporary) / 'postal-receipt.json'
                 download_info.value.save_as(postal_path)
                 assert json.loads(postal_path.read_text())['responses']['postal'] == postal
+                # Simulate a second possible district without altering the real saved fixture.
+                postal['boundaries_concordance'].append({
+                    'name':'Mississauga East—Cooksville', 'external_id':'35062',
+                    'url':'/boundaries/federal-electoral-districts-2023-representation-order/35062/'})
+                page.set_viewport_size({'width':320,'height':780})
+                page.locator('#search-button').click()
+                choices = page.locator('.riding-chooser > ul > li')
+                choices.first.wait_for()
+                previous = len(requests)
+                assert choices.count() == 2
+                assert 'Postal centroid' in choices.first.inner_text()
+                assert 'Postal concordance' in choices.last.inner_text()
+                assert page.locator('#matched-ridings .house-main, #representatives .house-main').count() == 0
+                official = choices.first.locator('a')
+                assert official.get_attribute('href') == 'https://www.elections.ca/map_02.aspx?d=35064&lang=e&p=06_ON&t=/1Dis/35064'
+                assert official.get_attribute('referrerpolicy') == 'no-referrer'
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                choices.first.locator('button').press('Enter')
+                selected = page.locator('#selected-riding')
+                assert 'Charles Sousa' in selected.inner_text()
+                assert selected.locator('.house-main').get_attribute('href') == 'https://coolcode.ca/voterecord/#mp=114349'
+                assert selected.locator('a[href$="/hansardlines/#mp=114349"]').count() == 1
+                assert not any('L5G' in href for href in selected.locator('a').evaluate_all('links=>links.map(a=>a.href)'))
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                choices.last.locator('button').click()
+                assert selected.locator('a[href*="#mp="]').count() == 0
+                assert selected.locator('.house-main').get_attribute('href').startswith('https://coolcode.ca/voterecord/#riding=Mississauga+East')
+                assert choices.first.locator('button').get_attribute('aria-pressed') == 'false'
+                assert len(requests) == previous
+                imported = json.loads(postal_path.read_text())
+                imported['responses']['postal'] = postal
+                postal_path.write_text(json.dumps(imported))
+                page.locator('#import-receipt').set_input_files(postal_path)
+                page.wait_for_function("document.querySelector('#receipt-kind').textContent.includes('IMPORTED')")
+                assert not selected.locator('.riding-card').count()
+                choices.first.locator('button').click()
+                assert selected.locator('a[href*="#mp="]').count() == 0
+                assert 'riding=Mississauga' in selected.locator('.house-main').get_attribute('href')
+                assert len(requests) == previous
+                postal['boundaries_concordance'].clear()
                 empty_postal = True
                 page.locator('#search-button').click()
                 page.wait_for_function("document.querySelector('#status').textContent.startsWith('Lookup complete. 0')")
                 assert page.locator('.rep-card').count() == 0
+                assert not choices.count()
                 assert page.locator('.boundary-row').count() > 0
                 assert page.locator('#empty-results').is_visible()
                 page.locator('#load-example').click()

@@ -1,4 +1,4 @@
-import {matchesFor,findRidings,ridingCode} from './riding-model.mjs';
+import {matchesFor,findRidings,ridingCode,districtMap,districtMember} from './riding-model.mjs?v=house-3';
 const $=id=>document.getElementById(id);
 const number=n=>Number(n).toLocaleString('en-CA');
 const percent=n=>n.toFixed(1)+'%';
@@ -37,7 +37,13 @@ const load=async path=>{
   if(!response.ok)throw Error('Missing local file');
   return response.json();
 };
-let districts, profiles, capture;
+let districts, profiles, capture, onMultiple, allowMember;
+function mapLink(id) {
+  const a=link('Elections Canada map ↗',districtMap(id,districts));
+  a.target='_blank';a.rel='noopener noreferrer';
+  a.setAttribute('aria-label','Elections Canada map for '+districts[id].name+' (new tab)');
+  return a;
+}
 function profile(id) {
   const row=profiles?.get(id);
   const p=el('p',null,'census-strip');
@@ -48,7 +54,7 @@ function profile(id) {
   p.append(el('strong','2021 Census '),' · '+number(row[3])+' people (rounded) · Median age '+row[4]+' · Median household income $'+number(row[5])+' in 2020. ',link('Statistics Canada',row[6]));
   return p;
 }
-function card(id,context,open) {
+function card(id,context,open,member=null) {
   const d=districts[id], [first,next]=d.candidates;
   const gap=first[2]-next[2], annulled=id==='24073';
   const box=el('article',null,'riding-card');
@@ -76,7 +82,7 @@ function card(id,context,open) {
     el('p',number(d.valid+d.rejected)+' ballots cast, including '+number(d.rejected)+' rejected, out of '+number(d.electors)+' registered electors. Later by-elections and changes of party are outside this snapshot.'));
   const links=el('p',null,'riding-links');
   if(!open)links.append(link('Open riding link',localURL(id)),' · ');
-  links.append(link('Elections Canada tables 11 and 12',source),' · ',
+  links.append(mapLink(id),' · ',link('Elections Canada tables 11 and 12',source),' · ',
     link('Explore Ballot History','https://coolcode.ca/ballothistory/?'+new URLSearchParams({group:'Federal 2025',q:id})));
   const history=link('Search earlier elections by riding name','https://coolcode.ca/ballothistory/?'+new URLSearchParams({scope:'all',q:'Federal '+d.name.replace(/—/g,' '),facet:d.province}));
   details.append(history,el('p','Earlier elections used different boundaries. New or renamed ridings may have no older matches.'));
@@ -89,8 +95,47 @@ function card(id,context,open) {
   };
   links.append(' ',copy);
   const votes='https://coolcode.ca/voterecord/#'+new URLSearchParams({riding:d.name,province:d.province});
-  box.append(headline,houseVotes(votes,false),details,profile(id),links);
+  if(member) {
+    const mp=el('p','MP in this capture · ');
+    mp.append(el('strong',member.name));
+    box.append(mp,houseVotes(member.url,true));
+    links.prepend(link('House votes for this riding',votes),' · ');
+  }
+  box.append(headline);
+  if(!member)box.append(houseVotes(votes,false));
+  box.append(details,profile(id),links);
   return box;
+}
+function chooser(matches) {
+  const panel=el('div',null,'riding-chooser');
+  const intro=el('p','Check your street on the official maps, then choose one riding for votes and election results. Links leave out your postal code and coordinates. ');
+  intro.append(link('Search by name instead','#browse-ridings'));
+  const list=el('ul'), result=el('div');
+  result.id='selected-riding';
+  panel.append(el('h3','Which federal riding covers your address?'),intro,list,result);
+  for(const [id,{context,methods}] of matches) {
+    const d=districts[id], item=el('li'), label=el('div');
+    label.append(el('strong',d.name),' · '+d.province+' · District '+id);
+    if(methods.has('Postal centroid'))label.append(el('p','Postal centroid · The approximate centre of the postal code falls here.'));
+    if(methods.has('Postal concordance'))label.append(el('p','Postal concordance · The directory lists this riding for the postal code.'));
+    if(methods.has('Coordinate match'))label.append(el('p','The directory returned this riding for the submitted point.'));
+    const choose=el('button','Choose riding');
+    choose.type='button';
+    choose.setAttribute('aria-label','Choose riding · '+d.name);
+    choose.setAttribute('aria-pressed','false');
+    choose.setAttribute('aria-controls',result.id);
+    choose.onclick=()=>{
+      for(const button of list.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button===choose));
+      const selected=card(id,'Your selection · '+context,false,allowMember?districtMember(id,capture.representatives):null);
+      result.replaceChildren(selected);
+      const heading=selected.querySelector('h3');
+      heading.tabIndex=-1;heading.focus();
+      selected.scrollIntoView({block:'start'});
+    };
+    item.append(label,mapLink(id),choose);
+    list.append(item);
+  }
+  return panel;
 }
 function renderMatches() {
   if(!districts||!capture)return;
@@ -100,10 +145,14 @@ function renderMatches() {
     target.append('No exact 2023 federal district code in this capture. ',link('Find a riding by name','#browse-ridings'));
     return;
   }
-  if(matches.size>1)target.append(el('p','Several possible federal ridings were returned. Check the district before using a result.'));
-  for(const [id,context] of matches)target.append(card(id,context,false));
+  if(matches.size>1) {
+    target.append(chooser(matches));
+    onMultiple();
+    return;
+  }
+  for(const [id,{context}] of matches)target.append(card(id,context,false));
 }
-export function showRidings(normalized) {
+export function showRidings(normalized,requireChoice,trustProfiles) {
   // Keep a shared riding open during initialization. A new lookup takes precedence.
   if(capture) {
     $('browse-ridings').open=false;
@@ -111,7 +160,7 @@ export function showRidings(normalized) {
     if(location.hash.startsWith('#riding=')||location.hash==='#browse-ridings')
       history.replaceState(null,'',location.pathname+location.search);
   }
-  capture=normalized;renderMatches();
+  capture=normalized;onMultiple=requireChoice;allowMember=trustProfiles;renderMatches();
 }
 export function boundaryLink(boundary) {
   const id=ridingCode(boundary.url);
