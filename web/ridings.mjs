@@ -18,6 +18,9 @@ export function houseVotes(url,person) {
   const main=link(person?'How this MP voted':'House votes for this riding',url);
   main.className='house-main';
   block.append(main);
+  if(person && /^#mp=\d+$/.test(new URL(url).hash)){
+    block.append(link('Recent House speeches','https://coolcode.ca/hansardlines/'+new URL(url).hash));
+  }
   for(const topic of ['Housing','Budget','C-5']) {
     const a=link(topic==='C-5'?'Bill C-5':topic,url+'&q='+encodeURIComponent(topic));
     a.setAttribute('aria-label',a.textContent+' votes in Vote Record');

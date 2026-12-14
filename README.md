@@ -3,7 +3,7 @@
 Find Canadian elected representatives and boundary records using [Represent by Open North](https://represent.opennorth.ca/). Public browser application at **https://coolcode.ca/civiclookup/**. No API account or secret is required.
 
 <!-- coolcode:guide -->
-Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. A postal code can cross districts, so check the matches. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup.
+Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. A postal code can cross districts, so check the matches. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup. Choose Recent House speeches on a federal card to carry only the public MP identifier into Hansard Lines.
 <!-- /coolcode:guide -->
 
 ## How to use Civic Lookup
@@ -64,3 +64,7 @@ The checked-in file contains all 343 federal districts for this fixed census edi
 [Elections Canada’s 45th general election tables 11 and 12](https://www.elections.ca/content.aspx?dir=rep%2Foff%2F45gedata&document=summary&lang=e&section=res) supply the April 28, 2025 vote. Candidate names and affiliations appear in English without incumbency markers. Turnout includes rejected ballots. Candidate shares and percentage-point margins use valid votes. The original Terrebonne tally carries an [annulment notice](https://www.elections.ca/content.aspx?dir=pre&document=feb1326&lang=e&section=med). Later by-elections and party changes do not rewrite these results. Election and census files are separate from exported Open North receipts.
 
 Run `python3 scripts/refresh_election.py` to rebuild this fixed edition after corrections. Optionally pass `--cache DIRECTORY` with the two original CSVs. The collector checks all 343 district codes against the census file, reconciles turnout, ballots, candidates and margins, and stores source URLs and SHA-256 hashes. No scheduled refresh is required. For a future election review the boundary order, exceptional results, source format and expected counts before changing editions.
+
+Federal cards with a valid House profile link also open Hansard Lines with
+`#mp=PERSON_ID`. No coordinates, postal code, email or input file is shared.
+The recent English debate window can omit a member or a particular intervention.

@@ -1,6 +1,7 @@
 """CI-only browser checks with actual saved source data and deterministic network fixtures."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
 import json
 from pathlib import Path
 import shutil
@@ -29,7 +30,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or None)
                 page = browser.new_page(viewport={'width': 1280, 'height': 1000})
                 errors, requests = [], []
                 page.on('pageerror', lambda error: errors.append(str(error)))
@@ -56,6 +57,7 @@ def main():
                 assert page.locator('.rep-card').count() == expected
                 page.wait_for_selector('#matched-ridings .riding-card')
                 assert page.locator('#matched-ridings .riding-card').count()==1
+                assert page.locator('.rep-card a[href$="/hansardlines/#mp=110572"]').count() == 1
                 assert '35,091 votes' in page.inner_text('#matched-ridings')
                 assert page.locator('a[href$="/voterecord/#mp=110572"]').count()==1
                 assert page.locator('.rep-card a[href$="#mp=110572&q=Housing"]').count()==1
