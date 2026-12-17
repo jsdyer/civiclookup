@@ -1,4 +1,4 @@
-import {matchesFor,findRidings,ridingCode,districtMap,districtMember} from './riding-model.mjs?v=house-3';
+import {matchesFor,findRidings,ridingCode,districtMap,districtMember} from './riding-model.mjs?v=districts-1';
 const $=id=>document.getElementById(id);
 const number=n=>Number(n).toLocaleString('en-CA');
 const percent=n=>n.toFixed(1)+'%';
@@ -83,7 +83,9 @@ function card(id,context,open,member=null) {
   const links=el('p',null,'riding-links');
   if(!open)links.append(link('Open riding link',localURL(id)),' · ');
   links.append(mapLink(id),' · ',link('Elections Canada tables 11 and 12',source),' · ',
-    link('Explore Ballot History','https://coolcode.ca/ballothistory/?'+new URLSearchParams({group:'Federal 2025',q:id})));
+    link('Open the 2025 ballot','https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-'+id+'#rows'),' · ',
+    link('Compare 2021 and 2025 on these boundaries','https://coolcode.ca/ballothistory/boundaries/?id='+id),
+    ' (2021 votes are estimates on the 2025 map).');
   const history=link('Search earlier elections by riding name','https://coolcode.ca/ballothistory/?'+new URLSearchParams({scope:'all',q:'Federal '+d.name.replace(/—/g,' '),facet:d.province}));
   details.append(history,el('p','Earlier elections used different boundaries. New or renamed ridings may have no older matches.'));
   const copy=el('button','Copy riding link');
@@ -94,7 +96,7 @@ function card(id,context,open,member=null) {
     catch {const input=el('input');input.value=url;input.readOnly=true;input.setAttribute('aria-label','Copy this riding link');copy.replaceWith(input);input.select();}
   };
   links.append(' ',copy);
-  const votes='https://coolcode.ca/voterecord/#'+new URLSearchParams({riding:d.name,province:d.province});
+  const votes='https://coolcode.ca/voterecord/#'+new URLSearchParams({district:id,session:'45-1'});
   if(member) {
     const mp=el('p','MP in this capture · ');
     mp.append(el('strong',member.name));
@@ -174,20 +176,21 @@ function browse() {
 }
 function follow() {
   if(!districts)return;
-  const id=new URLSearchParams(location.hash.slice(1)).get('riding');
+  const ids=new URLSearchParams(location.hash.slice(1)).getAll('riding');
+  const [id]=ids;
   if(location.hash==='#browse-ridings') {
     $('chosen-riding').replaceChildren();
     $('browse-ridings').open=true;
     $('riding-query').focus();
     return;
   }
-  if(!id) {
+  if(!ids.length) {
     $('chosen-riding').replaceChildren();
     return;
   }
   $('browse-ridings').open=true;
   const chosen=$('chosen-riding');
-  chosen.replaceChildren(Object.hasOwn(districts,id)?card(id,'Riding search · Independent of the location below',true):el('p','Unknown district number. Search by name below.'));
+  chosen.replaceChildren(ids.length===1 && /^\d{5}$/.test(id) && Object.hasOwn(districts,id)?card(id,'Riding search · Independent of the location below',true):el('p','Unknown district number. Search by name below.'));
   chosen.focus();chosen.scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange',follow);

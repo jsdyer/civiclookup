@@ -66,7 +66,9 @@ def main():
                 page.click('#riding-list a[href="#riding=12006"]')
                 page.wait_for_selector('#chosen-riding .vote-list')
                 assert 'District 12006' in page.inner_text('#chosen-riding')
-                assert page.locator('#chosen-riding .house-main').get_attribute('href')=='https://coolcode.ca/voterecord/#riding=Halifax&province=Nova+Scotia'
+                assert page.locator('#chosen-riding .house-main').get_attribute('href')=='https://coolcode.ca/voterecord/#district=12006&session=45-1'
+                assert page.locator('#chosen-riding a[href$="/ballothistory/boundaries/?id=12006"]').count()==1
+                assert page.locator('#chosen-riding a[href$="/ballothistory/?group=Federal+2025&q=fed-2025-12006#rows"]').count()==1
                 assert page.locator('#chosen-riding .house-votes a').last.get_attribute('href').endswith('&q=C-5')
                 page.fill('#riding-query','Terrebonne')
                 page.click('#riding-list a[href="#riding=24073"]')
@@ -157,7 +159,7 @@ def main():
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 choices.last.locator('button').click()
                 assert selected.locator('a[href*="#mp="]').count() == 0
-                assert selected.locator('.house-main').get_attribute('href').startswith('https://coolcode.ca/voterecord/#riding=Mississauga+East')
+                assert selected.locator('.house-main').get_attribute('href') == 'https://coolcode.ca/voterecord/#district=35062&session=45-1'
                 assert choices.first.locator('button').get_attribute('aria-pressed') == 'false'
                 assert len(requests) == previous
                 imported = json.loads(postal_path.read_text())
@@ -168,7 +170,7 @@ def main():
                 assert not selected.locator('.riding-card').count()
                 choices.first.locator('button').click()
                 assert selected.locator('a[href*="#mp="]').count() == 0
-                assert 'riding=Mississauga' in selected.locator('.house-main').get_attribute('href')
+                assert 'district=35064&session=45-1' in selected.locator('.house-main').get_attribute('href')
                 assert len(requests) == previous
                 postal['boundaries_concordance'].clear()
                 empty_postal = True

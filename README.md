@@ -4,11 +4,12 @@ Find Canadian elected representatives and boundary records using [Represent by O
 
 <!-- coolcode:guide -->
 Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. If several federal ridings match, compare the Elections Canada maps with your street and choose a riding for House votes. The postal centroid is approximate. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup. Choose Recent House speeches on a federal card to carry only the public MP identifier into Hansard Lines.
+Use **Compare 2021 and 2025 on these boundaries** to see estimated 2021 votes on the 2025 map. Open the 2025 ballot for candidate results or House votes for this riding to choose among its MPs.
 <!-- /coolcode:guide -->
 
 ## How to use Civic Lookup
 
-Vote Record links carry a public House member ID or an election district name and province, plus an optional motion search. They exclude the submitted location. Riding results follow the members in the saved House rolls, which can span several officeholders. No election winner is assumed to be the current MP. Federal cards without a verified House profile format offer manual search. Provincial and municipal votes are outside this collection.
+Vote Record links carry a public House member ID or a 2025 federal district number with House session 45-1, plus an optional motion search. They exclude the submitted location. Riding results follow the members in the saved House rolls, which can span several officeholders. No election winner is assumed to be the current MP. Federal cards without a verified House profile format offer manual search. Provincial and municipal votes are outside this collection.
 
 Civic Lookup accepts **any syntactically valid Canadian postal code**, or latitude/longitude entered explicitly. Search is not restricted to the city presets. It shows source-reported representative names, offices, districts, assemblies, parties and public office contacts, with official profile/source links. Filter by government level or text, inspect boundary records, and save CSV or a complete JSON lookup receipt. JSON receipts can be reopened locally without sending them to a provider.
 
@@ -68,3 +69,9 @@ Run `python3 scripts/refresh_election.py` to rebuild this fixed edition after co
 Federal cards with a valid House profile link also open Hansard Lines with
 `#mp=PERSON_ID`. No coordinates, postal code, email or input file is shared.
 The recent English debate window can omit a member or a particular intervention.
+
+## Follow a riding without sharing a location
+
+[Halifax](https://coolcode.ca/civiclookup/#riding=12006) opens the same 2025 district in Ballot History’s election results and its 2021 comparison. The earlier name search is separate because boundaries can change. Only one valid district ID opens a shared riding card. Public result links omit postal codes, geographic coordinates and imported records.
+
+The district link to Vote Record is scoped to House session 45-1. The House lists names and provinces, so the receiving tool checks those fields against its 2025 map and includes only recorded participants. It offers a choice when there are multiple members and shows the gap when none match.
