@@ -5,7 +5,7 @@ Find Canadian elected representatives and boundary records using [Represent by O
 <!-- coolcode:guide -->
 Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. If several federal ridings match, compare the Elections Canada maps with your street and choose a riding for House votes. The postal centroid is approximate. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup. Choose Recent House speeches on a federal card to carry only the public MP identifier into Hansard Lines.
 Use **Compare 2021 and 2025 on these boundaries** to see estimated 2021 votes on the 2025 map. Open the 2025 ballot for candidate results or House votes for this riding to choose among its MPs.
-Open the [Halifax riding profile](https://coolcode.ca/civiclookup/federal-riding-profiles/halifax/) to compare turnout with Nova Scotia and median age with Dartmouth—Cole Harbour.
+Open the Halifax riding profile to compare turnout with Nova Scotia and median age with Dartmouth—Cole Harbour.
 <!-- /coolcode:guide -->
 
 ## How to use Civic Lookup
