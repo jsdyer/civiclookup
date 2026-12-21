@@ -5,6 +5,7 @@ Find Canadian elected representatives and boundary records using [Represent by O
 <!-- coolcode:guide -->
 Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. If several federal ridings match, compare the Elections Canada maps with your street and choose a riding for House votes. The postal centroid is approximate. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup. Choose Recent House speeches on a federal card to carry only the public MP identifier into Hansard Lines.
 Use **Compare 2021 and 2025 on these boundaries** to see estimated 2021 votes on the 2025 map. Open the 2025 ballot for candidate results or House votes for this riding to choose among its MPs.
+Open the [Halifax riding profile](https://coolcode.ca/civiclookup/federal-riding-profiles/halifax/) to compare turnout with Nova Scotia and median age with Dartmouth—Cole Harbour.
 <!-- /coolcode:guide -->
 
 ## How to use Civic Lookup
@@ -59,6 +60,10 @@ Look up a riding’s 2021 population, median age and median household income usi
 Edit the source URLs and example in `feature.json`. Run `python3 scripts/refresh_feature.py` to rebuild the saved collection, then run the normal project tests and build. Source dates and field definitions appear beside the results.
 
 The checked-in file contains all 343 federal districts for this fixed census edition. Rebuild it when Statistics Canada releases a corrected archive or a new edition. For an offline rebuild, place the official English CSV archive in a directory as `fedcensus.zip` and run `COOLCODE_SOURCE_CACHE=/path/to/directory python3 scripts/refresh_feature.py`. The published archive has SHA-256 `5aaffef13a1edee5a5f4e831b6aba1eaf2f40910cf2901ae4b649b9535c87f70`. The interactive representative lookup continues to query Open North on demand.
+
+## Comparing federal ridings
+
+The offline build joins the two editions by district code for Halifax and Dartmouth—Cole Harbour, and for Abbotsford—South Langley and Langley Township—Fraser Heights. Each page links to the official map, both Census profiles and the matching riding search. Provincial turnout divides the sum of ballots cast by the sum of registered electors. Differences use unrounded rates. Census population includes children, so it is unsuitable as a turnout denominator.
 
 ## Federal election results
 

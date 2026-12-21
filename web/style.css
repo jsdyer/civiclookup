@@ -41,3 +41,4 @@
 .riding-chooser>ul button[aria-pressed=true]{color:white;background:var(--teal)}
 .riding-chooser>ul button[aria-pressed=true]::before{content:'✓ '}
 #selected-riding .riding-card{scroll-margin-top:1rem}
+.profile-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));list-style:none;padding:0;gap:.65rem 1.25rem;margin:1.1rem 0 2rem}.profile-links a{display:block;padding:.8rem;border-left:3px solid var(--ink);background:white;font-weight:650;overflow-wrap:anywhere}

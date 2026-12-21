@@ -52,6 +52,8 @@ function profile(id) {
     return p;
   }
   p.append(el('strong','2021 Census '),' · '+number(row[3])+' people (rounded) · Median age '+row[4]+' · Median household income $'+number(row[5])+' in 2020. ',link('Statistics Canada',row[6]));
+  const comparison=$('profile-'+id);
+  if(comparison)p.append(' · ',link('Compare turnout and census figures',comparison.href));
   return p;
 }
 function card(id,context,open,member=null) {

@@ -70,6 +70,7 @@ def main():
                 assert page.locator('#chosen-riding a[href$="/ballothistory/boundaries/?id=12006"]').count()==1
                 assert page.locator('#chosen-riding a[href$="/ballothistory/?group=Federal+2025&q=fed-2025-12006#rows"]').count()==1
                 assert page.locator('#chosen-riding .house-votes a').last.get_attribute('href').endswith('&q=C-5')
+                assert page.locator('#chosen-riding a[href$="/federal-riding-profiles/halifax/"]').count()==1
                 page.fill('#riding-query','Terrebonne')
                 page.click('#riding-list a[href="#riding=24073"]')
                 page.wait_for_selector('#chosen-riding a:has-text("Elections Canada notice")')
@@ -184,6 +185,21 @@ def main():
                 page.set_viewport_size({'width': 390, 'height': 844})
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 page.screenshot(path=str(screenshots / 'mobile.png'), full_page=True)
+                profiles = page.locator('.profile-links a').evaluate_all('links => links.map(link => link.href)')
+                assert len(profiles) == 4
+                for width in [1280, 320]:
+                    page.set_viewport_size({'width': width, 'height': 900})
+                    for url in profiles:
+                        page.goto(url)
+                        assert page.locator('.results tbody tr').count() >= 5
+                        assert page.locator('.census tbody tr').count() == 3
+                        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                        assert page.evaluate("Array.from(document.querySelectorAll('th,td')).every(cell=>cell.scrollWidth<=cell.clientWidth+1)")
+                        if 'langley-township' in url:
+                            page.screenshot(path=str(screenshots / f'profile-{width}.png'), full_page=True)
+                page.locator('a[href^="../../#riding="]').click()
+                page.wait_for_selector('#chosen-riding .vote-list')
+                assert 'District 12005' in page.inner_text('#chosen-riding')
                 assert not errors, errors
                 browser.close()
             print('Browser checks passed: saved data, custom coordinates and real postal shape, missing representative groups, raw export, filter, import, error retention and mobile layout')

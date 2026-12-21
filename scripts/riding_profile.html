@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$name federal riding – 2025 election results and census | Civic Lookup</title>
+<meta name="description" content="$winner won $name by $margin votes in 2025. See every candidate, $turnout turnout and a census comparison with $other.">
+<link rel="canonical" href="https://coolcode.ca/civiclookup/federal-riding-profiles/$slug/">
+<link rel="stylesheet" href="../profile.css">
+<link rel="icon" type="image/svg+xml" href="/assets/tool-marks/civiclookup.svg">
+<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
+  <nav aria-label="Directory"><a href="../../">Civic Lookup</a><a href="../">All 343 ridings</a></nav>
+</header>
+<main>
+  <section class="mast">
+    <p class="label">Federal riding $code <span>·</span> $province</p>
+    <h1>$name</h1>
+    <p class="answer"><strong>$winner</strong> ($party) won the April 28, 2025 federal election here with <strong>$winner_share</strong> of valid votes, finishing <strong>$margin votes</strong> ahead of $runner.</p>
+    <nav aria-label="On this page">
+      <a href="#results">Election results</a><a href="#census">Census comparison</a>
+      <a href="https://www.elections.ca/map_02.aspx?d=$code&amp;lang=e&amp;p=$region&amp;t=/1Dis/$code">District map</a>
+    </nav>
+  </section>
+  <div class="grid" id="results">
+    <section>
+      <p class="label">45th general election</p>
+      <h2>How the riding voted</h2>
+      <table class="results" aria-label="2025 federal election results for $name">
+        <thead><tr><th scope="col">Candidate</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead>
+        <tbody>$candidates</tbody>
+      </table>
+      <p class="note">The winning margin was $lead percentage points. Shares and the margin use all $valid valid votes and are rounded separately.</p>
+    </section>
+    <section class="participation">
+      <p class="label">Voter turnout</p>
+      <h2>$turnout</h2>
+      <p>Turnout was $benchmark the provincial rate of <strong>$province_turnout</strong>.</p>
+      <dl>
+        <div><dt>Registered electors</dt><dd>$electors</dd></div>
+        <div><dt>Ballots cast</dt><dd>$cast</dd></div>
+        <div><dt>Valid votes</dt><dd>$valid</dd></div>
+        <div><dt>Rejected ballots</dt><dd>$rejected</dd></div>
+      </dl>
+      <p class="note">Turnout includes rejected ballots. We calculated the provincial rate by dividing ballots cast across all $count ridings in $province by the number of registered electors in the province. The difference uses unrounded rates.</p>
+    </section>
+  </div>
+  <section id="census">
+    <p class="label">2021 Census · 2023 Representation Order</p>
+    <h2>How the two ridings compare</h2>
+    <p>$comparison</p>
+    <table class="census" aria-label="2021 Census measures on 2023 federal boundaries">
+      <thead><tr><th scope="col">Measure</th><th scope="col">$name<small>$code</small></th><th scope="col"><a href="../$other_slug/">$other</a><small>$other_code</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Population<small>2021 · rounded</small></th><td>$population</td><td>$other_population</td></tr>
+        <tr><th scope="row">Median age<small>2021 · years</small></th><td>$age</td><td>$other_age</td></tr>
+        <tr><th scope="row">Median household income<small>2020 · CAD</small></th><td>$$$income</td><td>$$$other_income</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Statistics Canada grouped 2021 Census data by the boundaries used for the 2025 election. Population includes children and comes from the rounded all-ages table. The election uses a separate list of registered electors. These figures cannot tell us how any age or income group voted.</p>
+    <a class="next" href="../$other_slug/">See how $other voted →</a>
+  </section>
+  <section class="follow">
+    <h2>Follow this riding</h2>
+    <p>This result describes election day in 2025. The seat may have changed hands since then.</p>
+    <ul>
+      <li><a href="../../#riding=$code">Open $name in Civic Lookup</a> to search by riding or candidate.</li>
+      <li><a href="https://coolcode.ca/ballothistory/boundaries/?id=$code">Compare the 2025 count with 2021 estimates</a> on the same map. Earlier election boundaries differed.</li>
+      <li><a href="https://coolcode.ca/voterecord/#district=$code&amp;session=45-1">Read House votes for district $code</a> in the first session of the 45th Parliament.</li>
+    </ul>
+  </section>
+  <section class="sources">
+    <h2>Sources</h2>
+    <p><a href="https://www.elections.ca/content.aspx?dir=rep%2Foff%2F45gedata&amp;document=summary&amp;lang=e&amp;section=res">Elections Canada, tables 11 and 12</a> · Results compiled $built.</p>
+    <p>Statistics Canada profiles for <a href="$census_url">$name</a> and <a href="$other_url">$other</a> · Data checked $checked.</p>
+  </section>
+</main>
+<footer><a href="../">Browse all federal riding profiles</a><a href="https://coolcode.ca/report/?tool=civiclookup">Report an issue</a></footer>
+</body>
+</html>

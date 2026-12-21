@@ -1,4 +1,4 @@
-import {showRidings,boundaryLink,houseVotes} from './ridings.mjs?v=districts-1';
+import {showRidings,boundaryLink,houseVotes} from './ridings.mjs?v=profiles-1';
 import {memberLink} from './riding-model.mjs?v=districts-1';
 import {validateConfig,validateQuery,requestURLs,nextPage,normalizeReceipt,validateReceipt,filterReps,receiptCSV,errorMessage} from './model.mjs?v=postal-matches-2';
 const $=id=>document.getElementById(id);
